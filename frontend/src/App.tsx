@@ -1,17 +1,23 @@
-function App(){
-  return(
-    <div>
-      <header>
-        <h1>SHIRO 🐾</h1>
-      </header>
-        
-      <main>
-        <h2>Your Pet's well-being matters.</h2>
-        <p>track * understand * connect</p>
+import { Navigate, Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
+import NotFoundPage from './pages/NotFoundPage'
+import SignupPage from './pages/SignupPage'
+import FeedPage from './pages/FeedPage'
 
-        <button>Get Started!</button>
-      </main>      
-    </div>
+// URL -> page map. Every route inside <Layout> shares the header and status bar.
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="signup" element={<SignupPage />} />
+        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="feed" element={<FeedPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
-export default App
