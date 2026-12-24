@@ -4,7 +4,7 @@ const links = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/login', label: 'Log in' },
   { to: '/signup', label: 'Sign up' },
-  // Your part (Week 1): add { to: '/feed', label: 'Feed' } once FeedPage exists.
+  { to: '/feed', label: 'Feed' },
 ]
 // The frame shared by every page: header + nav + backend status + the page itself.
 export default function Layout() {

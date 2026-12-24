@@ -4,6 +4,7 @@ import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import SignupPage from './pages/SignupPage'
+import FeedPage from './pages/FeedPage'
 
 // URL -> page map. Every route inside <Layout> shares the header and status bar.
 export default function App() {
@@ -14,7 +15,7 @@ export default function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
         <Route path="dashboard" element={<DashboardPage />} />
-        {/* Your part (Week 1): <Route path="feed" element={<FeedPage />} /> */}
+        <Route path="feed" element={<FeedPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

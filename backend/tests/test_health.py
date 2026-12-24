@@ -16,3 +16,7 @@ def test_cors_ignores_unknown_origins(client):
     response = client.get("/api/health", headers={"Origin": "https://evil.example"})
 
     assert "access-control-allow-origin" not in response.headers
+
+def test_health_reports_the_version(client):
+    from app import __version__
+    assert client.get("/api/health").json()["version"] == __version__
