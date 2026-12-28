@@ -21,6 +21,8 @@ if not TEST_DATABASE_URL.rsplit("?", 1)[0].endswith("_test"):
 
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["ENVIRONMENT"] = "test"
+# Week 3: a fixed, fake signing key for tests (never your real one).
+os.environ["SECRET_KEY"] = "test-secret-key-for-pytest-only-0123456789abcdef"
 
 # ---------------------------------------------------------------------------
 # 2. Now it is safe to import the app.
@@ -32,6 +34,7 @@ from sqlmodel import Session, SQLModel  # noqa: E402
 import app.models  # noqa: E402,F401 (registers every table)
 from app.core.db import engine  # noqa: E402
 from app.main import app  # noqa: E402
+from tests.helpers import login, signup  # noqa: E402
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -64,3 +67,20 @@ def client():
     # TestClient calls the app directly in memory - no server needs to be running.
     with TestClient(app) as test_client:
         yield test_client
+
+# ---------------------------------------------------------------------------
+# Week 3: fixtures for auth tests
+# ---------------------------------------------------------------------------
+@pytest.fixture
+def registered_user(client):
+    """A user that already exists. Returns the signup response JSON."""
+    response = signup(client)
+    assert response.status_code == 201, response.json()
+    return response.json()
+
+
+@pytest.fixture
+def auth_headers(client, registered_user):
+    """Headers that make requests as the registered user."""
+    token = login(client).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
